@@ -3,7 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AcessiMap – Protótipo v2 (Copy)</title>
+  <title>AcessiMap</title>
+  <!-- Ícone do app (celular / tela inicial) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzI1NjNFQiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTUwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjIiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTY4IiByPSIyNCIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNzAgMjE0IEwzNDIgMjE0Ii8+PHBhdGggZD0iTTI1NiAyMTQgTDI1NiAyODQiLz48cGF0aCBkPSJNMjIwIDM2MCBMMjU2IDI4NCBMMjkyIDM2MCIvPjwvZz48L3N2Zz4K">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2563EB">
+  <script>
+    // Aplica o tema antes de desenhar a tela (evita piscar branco no modo escuro)
+    (function () {
+      var m = 'auto'; try { m = localStorage.getItem('acessimap.theme') || 'auto'; } catch (e) {}
+      var dark = m === 'dark' || (m === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AcessiMap">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <style>/* Tailwind (compilado) */
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -1522,6 +1539,107 @@
       #nav-route-chip { top: 16px; left: calc(var(--panel) + 32px); }
     }
 
+
+    /* ===================================================== */
+    /* MODO ESCURO (classe .dark no <html>)                  */
+    /* ===================================================== */
+    html.dark { color-scheme: dark; }
+    html.dark body { background: #020617; }
+    .dark #app { background: #0f172a; color: #e2e8f0; }
+
+    /* Superfícies */
+    .dark .bg-white      { background-color: #0f172a; }
+    .dark .bg-white\/95  { background-color: rgb(15 23 42 / .95); }
+    .dark .bg-slate-50   { background-color: #172033; }
+    .dark .bg-slate-100  { background-color: #1e293b; }
+    .dark .bg-slate-200  { background-color: #334155; }
+    .dark .bg-slate-300  { background-color: #475569; }
+    .dark .bg-slate-900  { background-color: #334155; }
+    .dark .bg-blue-50    { background-color: rgb(37 99 235 / .16); }
+    .dark .bg-amber-50   { background-color: rgb(245 158 11 / .12); }
+    .dark .bg-amber-100  { background-color: rgb(245 158 11 / .2); }
+    .dark .bg-emerald-50 { background-color: rgb(16 185 129 / .12); }
+    .dark .bg-emerald-100{ background-color: rgb(16 185 129 / .2); }
+    .dark .bg-red-50     { background-color: rgb(239 68 68 / .14); }
+
+    /* Hover */
+    .dark .hover\:bg-white:hover     { background-color: #1e293b; }
+    .dark .hover\:bg-slate-50:hover  { background-color: #1e293b; }
+    .dark .hover\:bg-slate-100:hover { background-color: #334155; }
+    .dark .hover\:bg-slate-200:hover { background-color: #475569; }
+    .dark .hover\:bg-blue-50:hover   { background-color: rgb(37 99 235 / .22); }
+    .dark .hover\:bg-amber-50:hover  { background-color: rgb(245 158 11 / .18); }
+    .dark .hover\:text-blue-600:hover{ color: #60a5fa; }
+    .dark .hover\:text-blue-700:hover{ color: #93c5fd; }
+
+    /* Textos */
+    .dark .text-slate-900 { color: #f1f5f9; }
+    .dark .text-slate-800 { color: #e2e8f0; }
+    .dark .text-slate-700 { color: #cbd5e1; }
+    .dark .text-slate-600 { color: #94a3b8; }
+    .dark .text-slate-500 { color: #94a3b8; }
+    .dark .text-slate-400 { color: #64748b; }
+    .dark .text-blue-600  { color: #60a5fa; }
+    .dark .text-blue-700  { color: #93c5fd; }
+    .dark .text-blue-900  { color: #bfdbfe; }
+    .dark .text-emerald-600 { color: #34d399; }
+    .dark .text-emerald-700 { color: #6ee7b7; }
+    .dark .text-emerald-800 { color: #a7f3d0; }
+    .dark .text-emerald-900 { color: #d1fae5; }
+    .dark .text-amber-600 { color: #fbbf24; }
+    .dark .text-amber-700 { color: #fcd34d; }
+    .dark .text-amber-800 { color: #fde68a; }
+    .dark .text-amber-900 { color: #fef3c7; }
+    .dark .text-red-600   { color: #f87171; }
+    .dark .placeholder\:text-slate-400::placeholder { color: #64748b; }
+
+    /* Bordas e contornos */
+    .dark .border-slate-100 { border-color: #1e293b; }
+    .dark .border-slate-200 { border-color: #334155; }
+    .dark .border-slate-300 { border-color: #475569; }
+    .dark .border-amber-200 { border-color: rgb(245 158 11 / .35); }
+    .dark .border-emerald-200 { border-color: rgb(16 185 129 / .35); }
+    .dark .ring-slate-200   { --tw-ring-color: #334155; }
+    .dark .ring-blue-100    { --tw-ring-color: rgb(59 130 246 / .25); }
+    .dark .ring-blue-200    { --tw-ring-color: rgb(59 130 246 / .4); }
+    .dark .ring-emerald-200 { --tw-ring-color: rgb(16 185 129 / .4); }
+    .dark .ring-red-200     { --tw-ring-color: rgb(239 68 68 / .4); }
+    .dark .ring-white       { --tw-ring-color: #0f172a; }
+    .dark [style*="#e2e8f0"] { background: #334155 !important; }   /* barrinhas de nota */
+
+    /* Exceções: elementos que continuam claros */
+    .dark .bg-amber-400.text-slate-900 { color: #0f172a; }
+    .dark .keep-light { background-color: #fff !important; }
+    .dark .keep-light.text-blue-700    { color: #1d4ed8; }
+    .dark .keep-light.text-emerald-600 { color: #059669; }
+    .dark .keep-light.text-emerald-800 { color: #065f46; }
+
+    /* Gradientes das telas de entrada/chegada um pouco mais escuros */
+    .dark #screen-login, .dark #screen-connect { background-image: linear-gradient(to bottom, #1e3a8a, #020617); }
+    .dark #screen-arrive { background-image: linear-gradient(to bottom, #047857, #022c22); }
+
+    /* Layout de computador */
+    @media (min-width: 1024px) {
+      .dark #home-footer nav, .dark #nav-bottom { border-color: #334155; }
+      .dark #routes-head, .dark #routes-panel { border-right-color: #334155; }
+    }
+
+    /* Mapa (sobrescreve as cores desenhadas pelo JS) */
+    .dark svg.map rect[width="2000"]          { fill: #0b1220; }               /* chão */
+    .dark svg.map rect[fill="#f8fafc"]        { fill: #172033; stroke: #263247; } /* quarteirões */
+    .dark svg.map rect[fill="#e2e8f0"]:not([width="2000"]) { fill: #1f2b40; } /* prédios */
+    .dark svg.map rect[fill="#bbf7d0"]        { fill: #12352a; stroke: #1c5a42; } /* parques */
+    .dark svg.map circle[fill="#4ade80"]      { fill: #22c55e; opacity: .45; }
+    .dark svg.map line[stroke="#cbd5e1"]      { stroke: #1b2536; }              /* borda da rua */
+    .dark svg.map line[stroke="#ffffff"]      { stroke: #3a4a63; }              /* rua */
+    .dark svg.map line[stroke="#fcd34d"]      { stroke: #a16207; }
+    .dark svg.map path[fill="none"][stroke="#fff"] { stroke: #0b1220; }        /* contorno das rotas */
+    .dark svg.map path[stroke="#94a3b8"]      { stroke: #64748b; }              /* trecho percorrido */
+    .dark .map-label { fill: #94a3b8; stroke: #0b1220; }
+    .dark .map-label[style*="15803d"] { fill: #4ade80 !important; }
+    .dark .poi-label { fill: #e2e8f0; stroke: #0b1220; }
+    .dark .poi-label[style*="1d4ed8"] { fill: #93c5fd !important; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -1537,7 +1655,7 @@
     <!-- ===================================================== -->
     <section id="screen-login" class="screen flex-1 min-h-0 flex-col bg-gradient-to-b from-blue-700 to-blue-950 text-white overflow-y-auto no-scrollbar">
       <div class="flex flex-col items-center pt-10 pb-6 px-6 text-center">
-        <span class="w-20 h-20 rounded-3xl bg-white text-blue-700 grid place-items-center text-4xl shadow-xl"><i class="fa-solid fa-universal-access"></i></span>
+        <span class="keep-light w-20 h-20 rounded-3xl bg-white text-blue-700 grid place-items-center text-4xl shadow-xl"><i class="fa-solid fa-universal-access"></i></span>
         <h1 class="text-3xl font-black mt-4">AcessiMap</h1>
         <p class="text-blue-100 text-sm mt-1">Navegação colaborativa e acessível</p>
       </div>
@@ -1577,7 +1695,7 @@
     <!-- TELA 0b: CONECTANDO (sessão já existente)             -->
     <!-- ===================================================== -->
     <section id="screen-connect" class="screen flex-1 min-h-0 flex-col items-center justify-center bg-gradient-to-b from-blue-700 to-blue-950 text-white p-6 text-center">
-      <span id="connect-avatar" class="w-24 h-24 rounded-full bg-white text-blue-700 grid place-items-center text-3xl font-black shadow-2xl">M</span>
+      <span id="connect-avatar" class="keep-light w-24 h-24 rounded-full bg-white text-blue-700 grid place-items-center text-3xl font-black shadow-2xl">M</span>
       <span class="text-sm text-blue-100 mt-5">Bem-vindo(a) de volta</span>
       <h2 id="connect-name" class="text-2xl font-black">—</h2>
       <span class="flex items-center gap-2 mt-5 text-sm font-bold bg-white/15 px-4 py-2 rounded-full"><i class="fa-solid fa-circle-notch fa-spin"></i> Conectando à sua conta…</span>
@@ -1718,7 +1836,7 @@
     <!-- ===================================================== -->
     <section id="screen-arrive" class="screen flex-1 min-h-0 flex-col items-center justify-between bg-gradient-to-b from-emerald-600 to-emerald-800 text-white p-6 text-center overflow-y-auto no-scrollbar">
       <div class="flex-1 flex flex-col items-center justify-center w-full">
-        <span class="w-24 h-24 rounded-full bg-white text-emerald-600 text-5xl grid place-items-center shadow-2xl mb-5"><i class="fa-solid fa-check"></i></span>
+        <span class="keep-light w-24 h-24 rounded-full bg-white text-emerald-600 text-5xl grid place-items-center shadow-2xl mb-5"><i class="fa-solid fa-check"></i></span>
         <span class="text-sm font-bold uppercase tracking-widest text-emerald-100">Você chegou!</span>
         <h2 id="arrive-name" class="text-2xl font-black mt-1">—</h2>
         <p id="arrive-entry" class="text-sm text-emerald-100 mt-1">—</p>
@@ -1736,7 +1854,7 @@
         </div>
         <button id="arrive-save" onclick="saveDestAsFav()" class="w-full mt-3 py-3 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-sm"><i class="fa-solid fa-star mr-1.5"></i>Salvar este lugar nos favoritos</button>
       </div>
-      <button onclick="goTo('home')" class="w-full mt-4 py-3.5 bg-white text-emerald-800 font-extrabold rounded-2xl shadow-lg">Voltar ao início</button>
+      <button onclick="goTo('home')" class="keep-light w-full mt-4 py-3.5 bg-white text-emerald-800 font-extrabold rounded-2xl shadow-lg">Voltar ao início</button>
     </section>
 
     <!-- ===================================================== -->
@@ -2676,6 +2794,29 @@
         <span class="w-12 h-7 rounded-full p-1 ${on ? 'bg-blue-600' : 'bg-slate-300'} transition shrink-0"><span class="block w-5 h-5 rounded-full bg-white shadow transition ${on ? 'translate-x-5' : ''}"></span></span>
       </button>`;
     };
+    /* Tema (claro / escuro / automático) — vale para o aparelho, não para a conta */
+    const K_THEME = 'acessimap.theme';
+    const THEMES = [
+      { id: 'auto',  label: 'Automático', icon: 'fa-circle-half-stroke' },
+      { id: 'light', label: 'Claro',      icon: 'fa-sun' },
+      { id: 'dark',  label: 'Escuro',     icon: 'fa-moon' }
+    ];
+    const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    function getTheme() { try { return localStorage.getItem(K_THEME) || 'auto'; } catch (e) { return 'auto'; } }
+    function applyTheme() {
+      const m = getTheme();
+      const dark = m === 'dark' || (m === 'auto' && !!darkMQ && darkMQ.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0f172a' : '#2563EB');
+    }
+    function setTheme(m) {
+      try { localStorage.setItem(K_THEME, m); } catch (e) {}
+      applyTheme(); renderSettings();
+    }
+    if (darkMQ) (darkMQ.addEventListener ? darkMQ.addEventListener('change', applyTheme) : darkMQ.addListener(applyTheme));
+    applyTheme();
+
     function renderSettings() {
       const u = state.user || { name: 'Visitante', guest: true };
       $('settings-body').innerHTML = `
@@ -2689,6 +2830,15 @@
           <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Perfil de mobilidade</h4>
           <div id="settings-profile" class="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Perfil de mobilidade">${profileTiles()}</div>
           <p class="text-xs text-slate-500 mt-2">Define qual rota é recomendada e o que conta como obstáculo para você.</p>
+        </section>
+        <section>
+          <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Aparência</h4>
+          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Tema do aplicativo">${THEMES.map(t => {
+            const on = getTheme() === t.id;
+            return `<button role="radio" aria-checked="${on}" onclick="setTheme('${t.id}')" class="flex flex-col items-center gap-1 py-2.5 rounded-2xl ring-1 ${on ? 'ring-blue-500 bg-blue-50 text-blue-700' : 'ring-slate-200 bg-slate-50 text-slate-600'}">
+              <i class="fa-solid ${t.icon} text-lg"></i><span class="text-xs font-bold">${t.label}</span></button>`;
+          }).join('')}</div>
+          <p class="text-xs text-slate-500 mt-2">“Automático” acompanha o modo claro/escuro do seu celular.</p>
         </section>
         <section>
           <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Acessibilidade</h4>

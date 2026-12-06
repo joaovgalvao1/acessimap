@@ -1,16 +1,31 @@
 {
   "name": "AcessiMap",
   "short_name": "AcessiMap",
-  "description": "Navegação colaborativa e acessível",
-  "start_url": "/",
-  "scope": "/",
+  "description": "Seu caminho, sem barreiras. Rotas a pé que desviam de obras, buracos e calçadas sem rampa.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#2563EB",
-  "theme_color": "#2563EB",
+  "background_color": "#13308F",
+  "theme_color": "#1D4ED8",
   "lang": "pt-BR",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

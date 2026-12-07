@@ -27,6 +27,11 @@
     })();
   </script>
 
+  <!-- Fonte: Atkinson Hyperlegible Next (criada para leitura com baixa visão) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+
   <!-- Estilos do app -->
   <style>
 /* Tailwind (compilado) */
@@ -1643,8 +1648,8 @@
     }
 
     /* ===== Mapa ao vivo (Leaflet) ===== */
-    #lmap { position: absolute; inset: 0; z-index: 0; background: #e2e8f0; }
-    .dark #lmap { background: #0b1220; }
+    #lmap { position: absolute; inset: 0; z-index: 0; background: #E8EEFB; }
+    .dark #lmap { background: #0A1330; }
     #lmap.picking, #lmap.picking .leaflet-grab { cursor: crosshair; }
     div.map { overflow: hidden; }
     .leaflet-control-attribution { font-size: 10px !important; }
@@ -1788,6 +1793,210 @@
     .border-t-8 { border-top-width: 4px; }
     /* texto ampliado também amplia o mapa e as gavetas proporcionalmente */
     html.big-text .lg-slogan { font-size: 40px; }
+
+    /* ===================================================== */
+    /* CAMADA DE COR VIVA: superfícies tingidas de azul,      */
+    /* cores por categoria e texto secundário mais escuro     */
+    /* ===================================================== */
+
+    /* tons por categoria: --tone aceita texto branco (AA), --tone-fg é o ícone sobre a superfície */
+    [data-c]               { --tone: #2563EB; --tone-fg: var(--tone); }
+    [data-c="violet"]      { --tone: #7C3AED; }
+    [data-c="orange"]      { --tone: #C2410C; }
+    [data-c="teal"]        { --tone: #0F766E; }
+    [data-c="pink"]        { --tone: #BE185D; }
+    [data-c="red"]         { --tone: #DC2626; }
+    [data-c="cyan"]        { --tone: #0E7490; }
+    [data-c="indigo"]      { --tone: #4F46E5; }
+    [data-c="amber"]       { --tone: #B45309; }
+    .dark [data-c]         { --tone-fg: #7DB3FF; }
+    .dark [data-c="violet"]{ --tone-fg: #B79CFF; }
+    .dark [data-c="orange"]{ --tone-fg: #FF9F5A; }
+    .dark [data-c="teal"]  { --tone-fg: #3EE0C5; }
+    .dark [data-c="pink"]  { --tone-fg: #FF7EB9; }
+    .dark [data-c="red"]   { --tone-fg: #FF8080; }
+    .dark [data-c="cyan"]  { --tone-fg: #3ED9F2; }
+    .dark [data-c="indigo"]{ --tone-fg: #9AA3FF; }
+    .dark [data-c="amber"] { --tone-fg: #FFC53D; }
+
+    /* superfícies claras com leve tom azulado (em vez de cinza) */
+    #screen-home, #screen-routes, #screen-nav { background-color: #E6EDFD; }
+    .bg-slate-50  { background-color: #F1F5FF; }
+    .bg-slate-100 { background-color: #E5ECFD; }
+    .bg-slate-200 { background-color: #D3DEF8; }
+    .bg-slate-300 { background-color: #B9C8EC; }
+    @media (hover: hover) {
+      .hover\:bg-slate-50:hover  { background-color: #EAF0FF; }
+      .hover\:bg-slate-100:hover { background-color: #DCE5FC; }
+      .hover\:bg-slate-200:hover { background-color: #CCD8F6; }
+    }
+    .border-slate-100 { border-color: #E3EAFA; }
+    .border-slate-200 { border-color: #D2DCF3; }
+    .border-slate-300 { border-color: #B9C8EC; }
+    .ring-1 { --tw-ring-color: #D2DCF3; }
+    #home-top > div, #home-card > div, #home-footer nav, #pick-banner, #nav-route-chip, #routes-panel { border-color: #D2DCF3; }
+
+    /* bordas coloridas voltam a aparecer (a regra .ring-1 acima apagava todas) */
+    .ring-blue-100    { --tw-ring-color: #DBE7FF; }
+    .ring-blue-200    { --tw-ring-color: #B7CEFF; }
+    .ring-blue-500    { --tw-ring-color: #2563EB; }
+    .ring-emerald-200 { --tw-ring-color: #A7F0CF; }
+    .ring-red-200     { --tw-ring-color: #FECACA; }
+    .ring-amber-500   { --tw-ring-color: #F59E0B; }
+    @media (hover: hover) {
+      .hover\:ring-blue-500:hover  { --tw-ring-color: #2563EB; }
+      .hover\:ring-amber-500:hover { --tw-ring-color: #F59E0B; }
+      .hover\:ring-slate-400:hover { --tw-ring-color: #7D93C7; }
+    }
+    .focus-within\:ring-blue-500:focus-within { --tw-ring-color: #2563EB; }
+
+    /* texto secundário com mais contraste */
+    .text-slate-400 { color: #5B6B88; }
+    .text-slate-500 { color: #44536F; }
+    .text-slate-600 { color: #34425C; }
+    .text-slate-700 { color: #1F2B44; }
+    .placeholder\:text-slate-400::placeholder { color: #6A7894; }
+
+    /* títulos de seção em azul */
+    .uppercase.font-black.text-slate-500, .uppercase.font-black.text-slate-600 { color: #1D4ED8; }
+
+    /* elementos escuros neutros viram azul da marca */
+    #pick-banner, #routes-profile, #home-card .bg-slate-900 { background-color: #1D4ED8; }
+    #toast { background-color: #0F1E5C; }
+
+    /* barra inferior: ícones coloridos e aba ativa destacada */
+    #home-footer nav button { color: #34425C; border-radius: 12px; padding: 4px 0; }
+    #home-footer nav button[aria-current] { color: #1D4ED8; background: #E3EBFF; }
+    #home-footer nav button:nth-child(2) i { color: #D97706; }
+    #home-footer nav button:nth-child(3) i { color: #EA580C; }
+    #home-footer nav button:nth-child(4) i { color: #7C3AED; }
+    #home-top .fa-microphone, #home-fabs button.text-slate-700 { color: #1D4ED8; }
+    #home-fabs .bg-amber-400, #nav-mapwrap .bg-amber-400 { background-color: #FFB800; }
+
+    /* perfis de mobilidade: cada um com sua cor */
+    button[data-c][role="radio"][aria-checked="false"] {
+      background-color: color-mix(in srgb, var(--tone) 9%, #fff);
+      --tw-ring-color: color-mix(in srgb, var(--tone) 30%, #fff); color: #1F2B44; }
+    button[data-c][role="radio"][aria-checked="false"] > .fa-solid { color: var(--tone-fg); }
+    button[data-c][role="radio"][aria-checked="true"] {
+      background-color: var(--tone); color: #fff;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--tone) 45%, transparent); }
+    button[data-c][role="radio"][aria-checked="true"] > .fa-circle-check { color: #fff; }
+    @media (hover: hover) {
+      button[data-c][role="radio"][aria-checked="false"]:hover { --tw-ring-color: var(--tone-fg); }
+    }
+
+    /* lugares salvos (atalhos da tela inicial) */
+    #fav-tiles button[data-c] > span:first-child {
+      background-color: color-mix(in srgb, var(--tone) 13%, #fff); color: var(--tone-fg);
+      --tw-ring-color: color-mix(in srgb, var(--tone) 32%, #fff); }
+
+    /* tipos de obstáculo no "Reportar" */
+    #report-grid button[data-c] {
+      background-color: color-mix(in srgb, var(--tone) 8%, #fff);
+      --tw-ring-color: color-mix(in srgb, var(--tone) 28%, #fff); }
+    #report-grid button[data-c] > .fa-solid { color: var(--tone-fg); }
+    @media (hover: hover) {
+      #report-grid button[data-c]:hover {
+        background-color: color-mix(in srgb, var(--tone) 15%, #fff); --tw-ring-color: var(--tone-fg); }
+    }
+
+    /* interruptores dos ajustes: ícone com a cor da opção */
+    button[role="switch"][data-c][aria-checked="false"] > span:first-child {
+      background-color: color-mix(in srgb, var(--tone) 12%, #fff); color: var(--tone-fg);
+      --tw-ring-color: color-mix(in srgb, var(--tone) 30%, #fff); }
+    button[role="switch"][data-c][aria-checked="true"] > span:first-child { background-color: var(--tone); }
+    #settings-body .fa-star { color: #D97706; }
+    button[role="switch"] > span.bg-slate-300:last-child { background-color: #8195C4; }
+    .dark button[role="switch"] > span.bg-slate-300:last-child { background-color: #4A5F9E; }
+
+    /* cartões de rota: o selecionado ganha um fundo leve da cor da rota */
+    #route-cards > button { border-color: #D2DCF3; }
+    #route-cards > button[aria-checked="true"] { background: #fff; box-shadow: 0 4px 14px rgb(37 99 235 / .14); }
+
+    /* ---------- tema escuro: azul-marinho em vez de cinza-ardósia ---------- */
+    html.dark body { background: #050B1F; }
+    .dark #app { background: #0A1330; color: #E6ECFA; }
+    .dark #screen-home, .dark #screen-routes, .dark #screen-nav { background-color: #0A1330; }
+    .dark .bg-white      { background-color: #0F1A3D; }
+    .dark .bg-white\/95  { background-color: rgb(15 26 61 / .95); }
+    .dark .bg-slate-50   { background-color: #15234D; }
+    .dark .bg-slate-100  { background-color: #1A2B5C; }
+    .dark .bg-slate-200  { background-color: #26397A; }
+    .dark .bg-slate-300  { background-color: #34498C; }
+    .dark .bg-slate-900  { background-color: #26397A; }
+    .dark .hover\:bg-white:hover, .dark .hover\:bg-slate-50:hover { background-color: #1A2B5C; }
+    .dark .hover\:bg-slate-100:hover { background-color: #26397A; }
+    .dark .hover\:bg-slate-200:hover { background-color: #34498C; }
+    .dark .border-slate-100 { border-color: #1A2B5C; }
+    .dark .border-slate-200, .dark .border-slate-300 { border-color: #2A3E7A; }
+    .dark .ring-1, .dark .ring-slate-200 { --tw-ring-color: #2A3E7A; }
+    .dark .ring-white { --tw-ring-color: #0F1A3D; }
+    .dark .ring-blue-100 { --tw-ring-color: rgb(96 165 250 / .3); }
+    .dark .ring-blue-200 { --tw-ring-color: rgb(96 165 250 / .45); }
+    .dark .ring-blue-500 { --tw-ring-color: #4F8DFF; }
+    .dark .ring-emerald-200 { --tw-ring-color: rgb(52 211 153 / .45); }
+    .dark .ring-red-200 { --tw-ring-color: rgb(248 113 113 / .45); }
+    .dark .bg-blue-50 { background-color: rgb(59 130 246 / .2); }
+    .dark #home-top > div, .dark #home-card > div, .dark #home-footer nav, .dark #nav-route-chip,
+    .dark #routes-panel, .dark #nav-bottom, .dark #routes-head { border-color: #2A3E7A; }
+    .dark [style*="#e2e8f0"] { background: #2A3E7A !important; }
+    .dark .text-slate-900 { color: #F4F7FF; }
+    .dark .text-slate-800 { color: #E6ECFA; }
+    .dark .text-slate-700 { color: #D2DBF2; }
+    .dark .text-slate-600, .dark .text-slate-500 { color: #AEBBDB; }
+    .dark .text-slate-400 { color: #8D9BC2; }
+    .dark .placeholder\:text-slate-400::placeholder { color: #8D9BC2; }
+    .dark .uppercase.font-black.text-slate-500, .dark .uppercase.font-black.text-slate-600 { color: #8DB8FF; }
+    .dark #pick-banner, .dark #routes-profile, .dark #home-card .bg-slate-900 { background-color: #2563EB; }
+    .dark #toast { background-color: #1E3A8A; }
+    .dark #home-footer nav button { color: #C3CDE6; }
+    .dark #home-footer nav button[aria-current] { color: #8DB8FF; background: rgb(59 130 246 / .2); }
+    .dark #home-footer nav button:nth-child(2) i { color: #FFC53D; }
+    .dark #home-footer nav button:nth-child(3) i { color: #FF9F5A; }
+    .dark #home-footer nav button:nth-child(4) i { color: #B79CFF; }
+    .dark #home-top .fa-microphone, .dark #home-fabs button.text-slate-700 { color: #8DB8FF; }
+    .dark #route-cards > button { border-color: #2A3E7A; }
+    .dark #route-cards > button[aria-checked="true"] { background: #0F1A3D; box-shadow: 0 4px 14px rgb(0 0 0 / .35); }
+    .dark button[data-c][role="radio"][aria-checked="false"] {
+      background-color: color-mix(in srgb, var(--tone-fg) 13%, #0F1A3D);
+      --tw-ring-color: color-mix(in srgb, var(--tone-fg) 35%, #0F1A3D); color: #E6ECFA; }
+    .dark #fav-tiles button[data-c] > span:first-child {
+      background-color: color-mix(in srgb, var(--tone-fg) 18%, #0F1A3D);
+      --tw-ring-color: color-mix(in srgb, var(--tone-fg) 38%, #0F1A3D); }
+    .dark #report-grid button[data-c] {
+      background-color: color-mix(in srgb, var(--tone-fg) 12%, #0F1A3D);
+      --tw-ring-color: color-mix(in srgb, var(--tone-fg) 32%, #0F1A3D); }
+    @media (hover: hover) {
+      .dark #report-grid button[data-c]:hover { background-color: color-mix(in srgb, var(--tone-fg) 20%, #0F1A3D); }
+    }
+    .dark button[role="switch"][data-c][aria-checked="false"] > span:first-child {
+      background-color: color-mix(in srgb, var(--tone-fg) 16%, #0F1A3D);
+      --tw-ring-color: color-mix(in srgb, var(--tone-fg) 35%, #0F1A3D); }
+    .dark #settings-body .fa-star { color: #FFC53D; }
+    /* minutos das rotas legíveis sobre o azul-marinho */
+    .dark #route-cards b[style*="#2563eb"] { color: #7DB3FF !important; }
+    .dark #route-cards b[style*="#047857"] { color: #3EE0A0 !important; }
+    .dark #route-cards b[style*="#7c3aed"] { color: #B79CFF !important; }
+
+    /* ---------- tipografia ---------- */
+    :root { --app-font: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body, #screen-login.lg, .mk-label, .leaflet-container { font-family: var(--app-font); }
+    body { letter-spacing: 0; }
+    h2, h3, .font-black, .font-extrabold { letter-spacing: -.01em; }
+
+    /* rótulos dos marcadores: contorno fino e nítido (antes: sombra borrada em 3 camadas) */
+    .mk-label { font-weight: 700; font-size: 12px; color: #14213F; text-shadow: none;
+      -webkit-text-stroke: 3px #fff; paint-order: stroke fill; }
+    .mk-label.fav { color: #1D4ED8; }
+    .dark .mk-label { color: #EEF2FF; text-shadow: none; -webkit-text-stroke: 3px #0A1330; }
+    .dark .mk-label.fav { color: #8DB8FF; }
+
+    /* marcadores encolhem com o zoom (--mk-s é definido em scaleMarkers) */
+    .mk-wrap { position: relative; transform: scale(var(--mk-s, 1)); transition: transform .12s ease-out; }
+    .mk-wrap.me { transform: scale(max(var(--mk-s, 1), .75)); }
+    #lmap.mk-far .mk-label { display: none; }
+    #lmap.mk-very-far .leaflet-marker-pane .mk-info { display: none; }
   </style>
   <style>
 /* Ícones (traço estilo Lucide, herdam currentColor) */
@@ -2316,10 +2525,10 @@
     };
 
     const PROFILES = [
-      { id: 'cadeirante',  label: 'Cadeirante',          short: 'Cadeirante',    icon: 'fa-wheelchair',     rec: 'accessible', speed: 65, w: { slope: 1,  ramps: 1,  narrow: 1,  paving: 1,  tactile: 0,  light: .2 } },
-      { id: 'mobilidade',  label: 'Mobilidade reduzida', short: 'Mob. reduzida', icon: 'fa-crutch',         rec: 'accessible', speed: 50, w: { slope: 1,  ramps: .7, narrow: .5, paving: 1,  tactile: 0,  light: .3 } },
-      { id: 'baixa-visao', label: 'Baixa visão',         short: 'Baixa visão',   icon: 'fa-eye-low-vision', rec: 'safe',       speed: 60, w: { slope: .2, ramps: .4, narrow: .5, paving: .6, tactile: 1,  light: .8 } },
-      { id: 'idosa',       label: 'Pessoa idosa',        short: 'Pessoa idosa',  icon: 'fa-person-cane',    rec: 'safe',       speed: 50, w: { slope: .8, ramps: .5, narrow: .4, paving: .8, tactile: .2, light: .6 } }
+      { id: 'cadeirante',  tone: 'blue',   label: 'Cadeirante',          short: 'Cadeirante',    icon: 'fa-wheelchair',     rec: 'accessible', speed: 65, w: { slope: 1,  ramps: 1,  narrow: 1,  paving: 1,  tactile: 0,  light: .2 } },
+      { id: 'mobilidade',  tone: 'violet', label: 'Mobilidade reduzida', short: 'Mob. reduzida', icon: 'fa-crutch',         rec: 'accessible', speed: 50, w: { slope: 1,  ramps: .7, narrow: .5, paving: 1,  tactile: 0,  light: .3 } },
+      { id: 'baixa-visao', tone: 'orange', label: 'Baixa visão',         short: 'Baixa visão',   icon: 'fa-eye-low-vision', rec: 'safe',       speed: 60, w: { slope: .2, ramps: .4, narrow: .5, paving: .6, tactile: 1,  light: .8 } },
+      { id: 'idosa',       tone: 'teal',   label: 'Pessoa idosa',        short: 'Pessoa idosa',  icon: 'fa-person-cane',    rec: 'safe',       speed: 50, w: { slope: .8, ramps: .5, narrow: .4, paving: .8, tactile: .2, light: .6 } }
     ];
 
     const ROUTE_ORDER = ['fast', 'accessible', 'safe'];
@@ -2730,15 +2939,30 @@
       const P = (id, k, v) => { try { if (GL.getLayer(id)) GL.setPaintProperty(id, k, v); } catch (e) {} };
       const Ly = (id, k, v) => { try { if (GL.getLayer(id)) GL.setLayoutProperty(id, k, v); } catch (e) {} };
       GL.getStyle().layers.forEach(l => { if (/railway|aeroway|airport|shield|boundary|label_country|label_state/.test(l.id)) Ly(l.id, 'visibility', 'none'); });
-      const c = dark ? { bg: '#0b1220', res: '#111a2b', bld: '#1f2b40', park: '#12352a', water: '#13284a', road: '#3a4a63', roadc: '#1b2536', path: '#64748b', txt: '#94a3b8', halo: '#0b1220' }
-                     : { bg: '#e2e8f0', res: '#eef2f6', bld: '#e2e8f0', park: '#bbf7d0', water: '#bfdbfe', road: '#ffffff', roadc: '#cbd5e1', path: '#94a3b8', txt: '#475569', halo: '#ffffff' };
-      P('background', 'background-color', c.bg); P('landuse_residential', 'fill-color', c.res); P('building', 'fill-color', c.bld);
+      // paleta viva, combinando com a interface (azul-marinho no escuro, azul-claro no claro)
+      const c = dark
+        ? { bg: '#0A1330', res: '#0D1A42', bld: '#1A2B5E', bldLine: '#24397A', park: '#0E4A3A', water: '#14478C', waterLine: '#2E6BC4',
+            road: '#2C4278', major: '#4663B0', roadc: '#0A1330', path: '#8FA3DA', txt: '#C3CEEE', txtMajor: '#E6ECFF', place: '#9FB0DD', waterTxt: '#7FB4FF', halo: '#0A1330' }
+        : { bg: '#E8EEFB', res: '#EFF3FD', bld: '#D6DFF4', bldLine: '#C2CFEC', park: '#A9E8C0', water: '#8EC5FF', waterLine: '#5FA8F5',
+            road: '#FFFFFF', major: '#FFF3C4', roadc: '#C0CDEA', path: '#7D8FBF', txt: '#2A3A5E', txtMajor: '#14213F', place: '#4A5B86', waterTxt: '#1D5FB8', halo: '#FFFFFF' };
+      P('background', 'background-color', c.bg); P('landuse_residential', 'fill-color', c.res);
+      P('building', 'fill-color', c.bld); P('building', 'fill-outline-color', c.bldLine);   // antes: contorno cinza-claro fixo
       P('park', 'fill-color', c.park); P('landcover_wood', 'fill-color', c.park); P('water', 'fill-color', c.water);
-      ['highway_minor', 'highway_major_inner', 'highway_major_subtle', 'highway_motorway_inner', 'highway_motorway_subtle'].forEach(id => P(id, 'line-color', c.road));
-      ['highway_major_casing', 'highway_motorway_casing'].forEach(id => P(id, 'line-color', c.roadc));
+      P('waterway', 'line-color', c.waterLine);
+      ['highway_minor', 'highway_major_subtle', 'highway_motorway_subtle', 'road_pier'].forEach(id => P(id, 'line-color', c.road));
+      P('road_area_pier', 'fill-color', c.road);
+      ['highway_major_inner', 'highway_motorway_inner', 'tunnel_motorway_inner', 'highway_motorway_bridge_inner'].forEach(id => P(id, 'line-color', c.major));
+      ['highway_major_casing', 'highway_motorway_casing', 'tunnel_motorway_casing', 'highway_motorway_bridge_casing'].forEach(id => P(id, 'line-color', c.roadc));
       P('highway_path', 'line-color', c.path); P('highway_path', 'line-dasharray', [2, 1.2]);
-      ['highway-name-path', 'highway-name-minor', 'highway-name-major', 'label_other', 'label_village', 'label_town', 'label_city', 'label_city_capital', 'water_name_point_label', 'water_name_line_label']
-        .forEach(id => { P(id, 'text-color', c.txt); P(id, 'text-halo-color', c.halo); P(id, 'text-halo-width', 2); });
+      // rótulos: Noto Sans sem itálico, nomes de rua mais fortes, halo fino e sem borrão
+      const LABELS = ['highway-name-path', 'highway-name-minor', 'highway-name-major', 'label_other', 'label_village', 'label_town', 'label_city', 'label_city_capital',
+        'water_name_point_label', 'water_name_line_label', 'waterway_line_label'];
+      LABELS.forEach(id => { P(id, 'text-color', c.txt); P(id, 'text-halo-color', c.halo); P(id, 'text-halo-width', 1.6); P(id, 'text-halo-blur', 0); });
+      ['highway-name-path', 'highway-name-minor'].forEach(id => Ly(id, 'text-font', ['Noto Sans Regular']));
+      P('highway-name-major', 'text-color', c.txtMajor); Ly('highway-name-major', 'text-font', ['Noto Sans Bold']);
+      ['label_other', 'label_village', 'label_town', 'label_city', 'label_city_capital'].forEach(id => {
+        P(id, 'text-color', c.place); Ly(id, 'text-font', ['Noto Sans Bold']); Ly(id, 'text-letter-spacing', 0.06); });
+      ['water_name_point_label', 'water_name_line_label', 'waterway_line_label'].forEach(id => { P(id, 'text-color', c.waterTxt); Ly(id, 'text-font', ['Noto Sans Regular']); });
       ['highway-name-path', 'highway-name-minor', 'highway-name-major'].forEach(id => Ly(id, 'text-size', ['interpolate', ['linear'], ['zoom'], 14, 10.5, 17, 12.5, 19, 14.5]));
     }
     const LG = { info: L.layerGroup().addTo(LMAP), routes: L.layerGroup().addTo(LMAP), hz: L.layerGroup().addTo(LMAP), poi: L.layerGroup().addTo(LMAP), fav: L.layerGroup().addTo(LMAP), mark: L.layerGroup().addTo(LMAP) };
@@ -2749,15 +2973,29 @@
     }
     new ResizeObserver(() => LMAP.invalidateSize(false)).observe($('lmap'));
     const clearMap = () => Object.values(LG).forEach(g => g.clearLayers());
-    const icon = (html, w, h, ax, ay) => L.divIcon({ className: '', html, iconSize: [w, h], iconAnchor: [ax ?? w / 2, ay ?? h / 2] });
+    // cada marcador fica dentro de .mk-wrap, que encolhe a partir do ponto de ancoragem conforme o zoom
+    const icon = (html, w, h, ax, ay) => {
+      ax = ax ?? w / 2; ay = ay ?? h / 2;
+      const me = /mk-me|mk-nav/.test(html) ? ' me' : '';
+      return L.divIcon({ className: '', iconSize: [w, h], iconAnchor: [ax, ay],
+        html: `<div class="mk-wrap${me}" style="width:${w}px;height:${h}px;transform-origin:${ax}px ${ay}px">${html}</div>` });
+    };
+    // tamanho dos marcadores pelo zoom: 100% de perto (z >= 16), até 40% bem afastado
+    function scaleMarkers() {
+      const z = LMAP.getZoom(), el = $('lmap');
+      el.style.setProperty('--mk-s', Math.max(.4, Math.min(1, 1 - (16 - z) * .15)).toFixed(3));
+      el.classList.toggle('mk-far', z < 15);       // nomes dos lugares somem para não se sobrepor
+      el.classList.toggle('mk-very-far', z < 13);  // pontos de informação somem; alertas e lugares ficam
+    }
+    LMAP.on('zoom zoomend', scaleMarkers); scaleMarkers();
     const ll = p => L.latLng(p[0], p[1]);
 
     // marcador redondo com emoji, igual ao do protótipo
-    const marker = (latlng, emoji, bg, ring, size = 30, extra = '') =>
-      L.marker(latlng, { icon: icon(`<div class="mk" style="width:${size}px;height:${size}px;background:${bg};border-color:${ring};color:${ring};font-size:${Math.round(size * .52)}px">${emoji}</div>${extra}`, size, size), keyboard: false, interactive: false });
+    const marker = (latlng, emoji, bg, ring, size = 30, extra = '', cls = '') =>
+      L.marker(latlng, { icon: icon(`<div class="mk ${cls}" style="width:${size}px;height:${size}px;background:${bg};border-color:${ring};color:${ring};font-size:${Math.round(size * .52)}px">${emoji}</div>${extra}`, size, size), keyboard: false, interactive: false });
 
     function infoLayer() {
-      INFO_MARKERS.forEach(m => { if (EDGES[m.e]) marker(ll(locLL(m)), `<i class="fa-solid ${m.icon}"></i>`, m.bg, m.ring, 26).addTo(LG.info); });
+      INFO_MARKERS.forEach(m => { if (EDGES[m.e]) marker(ll(locLL(m)), `<i class="fa-solid ${m.icon}"></i>`, m.bg, m.ring, 26, '', 'mk-info').addTo(LG.info); });
     }
     function hazardsLayer() {
       LG.hz.clearLayers();
@@ -3018,7 +3256,7 @@
     function profileTiles() {
       return PROFILES.map(p => {
         const sel = p.id === state.profile;
-        return `<button role="radio" aria-checked="${sel}" aria-label="${p.label}" onclick="setProfile('${p.id}')"
+        return `<button role="radio" data-c="${p.tone}" aria-checked="${sel}" aria-label="${p.label}" onclick="setProfile('${p.id}')"
           class="relative flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-center transition
           ${sel ? 'bg-slate-900 text-white shadow' : 'bg-slate-50 text-slate-700 ring-1 ring-slate-200 hover:ring-slate-400'}">
           ${sel ? '<i class="fa-solid fa-circle-check absolute top-1 right-1 text-[10px] text-emerald-400"></i>' : ''}
@@ -3037,8 +3275,9 @@
     }
 
     function renderFavTiles() {
-      const tiles = state.favs.slice(0, 4).map(f => `
-        <button onclick="goFav('${f.id}')" class="flex flex-col items-center gap-1 py-1 rounded-xl hover:bg-slate-50 min-w-0" aria-label="Ir para ${esc(f.name)}">
+      const FAV_TONES = ['blue', 'violet', 'teal', 'pink'];
+      const tiles = state.favs.slice(0, 4).map((f, i) => `
+        <button data-c="${FAV_TONES[i % 4]}" onclick="goFav('${f.id}')" class="flex flex-col items-center gap-1 py-1 rounded-xl hover:bg-slate-50 min-w-0" aria-label="Ir para ${esc(f.name)}">
           <span class="w-10 h-10 rounded-full bg-blue-50 text-blue-700 ring-1 ring-blue-100 grid place-items-center"><i class="fa-solid ${f.icon}"></i></span>
           <span class="text-[11px] font-bold text-slate-700 truncate w-full text-center">${esc(f.name)}</span>
         </button>`);
@@ -3187,16 +3426,16 @@
        AJUSTES (acessibilidade + perfil + conta, tudo num lugar só)
        ============================================================ */
     const A11Y = [
-      { key: 'bigText',   icon: 'fa-text-height',        title: 'Texto ampliado',      desc: 'Letras maiores' },
-      { key: 'contrast',  icon: 'fa-circle-half-stroke', title: 'Alto contraste',      desc: 'Cores mais fortes' },
-      { key: 'voice',     icon: 'fa-volume-high',        title: 'Guia por voz',        desc: 'Instruções faladas' }
+      { key: 'bigText',   tone: 'blue',   icon: 'fa-text-height',        title: 'Texto ampliado',      desc: 'Letras maiores' },
+      { key: 'contrast',  tone: 'violet', icon: 'fa-circle-half-stroke', title: 'Alto contraste',      desc: 'Cores mais fortes' },
+      { key: 'voice',     tone: 'teal',   icon: 'fa-volume-high',        title: 'Guia por voz',        desc: 'Instruções faladas' }
     ];
     const NAV_OPTS = [
-      { key: 'simAlerts', icon: 'fa-bell', title: 'Alerta simulado', desc: 'Demonstra um desvio durante a rota' }
+      { key: 'simAlerts', tone: 'amber', icon: 'fa-bell', title: 'Alerta simulado', desc: 'Demonstra um desvio durante a rota' }
     ];
     const switchRow = o => {
       const on = !!state.settings[o.key];
-      return `<button role="switch" aria-checked="${on}" onclick="toggleSetting('${o.key}')" class="w-full flex items-center gap-3 p-3 rounded-2xl ring-1 ${on ? 'ring-blue-500 bg-blue-50' : 'ring-slate-200 bg-slate-50'} text-left">
+      return `<button role="switch" data-c="${o.tone || 'blue'}" aria-checked="${on}" onclick="toggleSetting('${o.key}')" class="w-full flex items-center gap-3 p-3 rounded-2xl ring-1 ${on ? 'ring-blue-500 bg-blue-50' : 'ring-slate-200 bg-slate-50'} text-left">
         <span class="w-11 h-11 rounded-xl ${on ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200'} grid place-items-center text-lg shrink-0"><i class="fa-solid ${o.icon}"></i></span>
         <span class="flex-1 min-w-0"><b class="block text-sm text-slate-900">${o.title}</b><span class="text-xs text-slate-500">${o.desc}</span></span>
         <span class="w-12 h-7 rounded-full p-1 ${on ? 'bg-blue-600' : 'bg-slate-300'} transition shrink-0"><span class="block w-5 h-5 rounded-full bg-white shadow transition ${on ? 'translate-x-5' : ''}"></span></span>
@@ -3765,10 +4004,11 @@
        REPORTAR OBSTÁCULO (estilo Waze) → sugere novo caminho
        ============================================================ */
     const REPORT_ORDER = ['obra', 'rampa', 'buraco', 'carro', 'agua', 'luz'];
+    const REPORT_TONES = { obra: 'orange', rampa: 'blue', buraco: 'red', carro: 'violet', agua: 'cyan', luz: 'indigo' };
     function renderReportGrid() {
       $('report-grid').innerHTML = REPORT_ORDER.map(k => {
         const t = HAZARD_TYPES[k];
-        return `<button onclick="sendReport('${k}')" class="flex flex-col items-center gap-1 p-3 rounded-2xl bg-slate-50 ring-1 ring-slate-200 hover:ring-amber-500 hover:bg-amber-50 transition">
+        return `<button data-c="${REPORT_TONES[k]}" onclick="sendReport('${k}')" class="flex flex-col items-center gap-1 p-3 rounded-2xl bg-slate-50 ring-1 ring-slate-200 hover:ring-amber-500 hover:bg-amber-50 transition">
           <i class="fa-solid ${t.icon} text-2xl" aria-hidden="true"></i><span class="text-xs font-bold text-slate-700 text-center leading-tight">${t.label}</span>
         </button>`;
       }).join('');
